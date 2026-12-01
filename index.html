@@ -1,1 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amigo Secreto de Colores 🎨</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background: #1e293b;
+      padding: 2.5rem 2rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+      max-width: 400px;
+      width: 100%;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    p { color: #94a3b8; font-size: 0.95rem; line-height: 1.5; }
+    button {
+      background: #6366f1;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      transition: transform 0.15s, background 0.2s;
+    }
+    button:hover { background: #4f46e5; transform: scale(1.03); }
+    .resultado {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      border-radius: 16px;
+      font-size: 1.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border: 3px solid rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="saludo">¡Hola! 👋</h1>
+    <p>Presiona el botón para descubrir el color que te tocó en el Amigo Secreto. Recuerda comprar <strong>6 regalitos</strong> de este color (uno para cada amiga).</p>
+    <button id="btnRevelar" onclick="revelar()">Descubrir mi color 🎁</button>
+    <div id="cajaColor" class="resultado"></div>
+  </div>
+
+  <script>
+    const coloresHex = {
+      "Rosado": { bg: "#f472b6", text: "#831843" },
+      "Morado": { bg: "#a855f7", text: "#ffffff" },
+      "Verde":  { bg: "#22c55e", text: "#052e16" },
+      "Azul":   { bg: "#3b82f6", text: "#ffffff" },
+      "Rojo":   { bg: "#ef4444", text: "#ffffff" },
+      "Café":   { bg: "#78350f", text: "#fef3c7" },
+      "Negro":  { bg: "#09090b", text: "#ffffff" }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("c");
+    let datos = null;
+
+    if (token) {
+      try {
+        // Decodifica UTF-8 correctamente para tildes (ej. Feña, Café)
+        const jsonStr = decodeURIComponent(escape(atob(token)));
+        datos = JSON.parse(jsonStr);
+        document.getElementById("saludo").innerText = `¡Hola, ${datos.n}! ✨`;
+      } catch (e) {
+        document.getElementById("saludo").innerText = "Enlace inválido ❌";
+      }
+    }
+
+    function revelar() {
+      if (!datos) return;
+      const caja = document.getElementById("cajaColor");
+      const estilo = coloresHex[datos.col] || { bg: "#334155", text: "#fff" };
+      
+      caja.style.backgroundColor = estilo.bg;
+      caja.style.color = estilo.text;
+      caja.innerText = datos.col;
+      caja.style.display = "block";
+      document.getElementById("btnRevelar").style.display = "none";
+    }
+  </script>
+</body>
+</html>
 
